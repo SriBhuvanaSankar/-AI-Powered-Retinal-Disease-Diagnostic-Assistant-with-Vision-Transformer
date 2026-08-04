@@ -22,7 +22,7 @@ The model also integrates **Grad-CAM Explainable AI** to visualize disease-speci
 # 📷 Project Architecture
 
 <p align="center">
-<img src="Arch_final.jpeg" width="900">
+<img src="architecture.jpeg" width="900">
 </p>
 
 ---
@@ -32,13 +32,13 @@ The model also integrates **Grad-CAM Explainable AI** to visualize disease-speci
 ## Original Images
 
 <p align="center">
-<img src="Sample Images of Original Class.png" width="850">
+<img src="sample-original.png" width="850">
 </p>
 
 ## Augmented Images
 
 <p align="center">
-<img src="Sample Images of Augmented Class.png" width="850">
+<img src="sample-augmented.png" width="850">
 </p>
 
 ---
@@ -176,7 +176,7 @@ The proposed hybrid model outperformed the CNN baselines, particularly on minori
 # 📈 Confusion Matrix
 
 <p align="center">
-<img src="confusion matrix.png" width="700">
+<img src="confusion-matrix.png" width="700">
 </p>
 
 ---
@@ -186,7 +186,7 @@ The proposed hybrid model outperformed the CNN baselines, particularly on minori
 The model incorporates **Grad-CAM** to highlight image regions that contribute most to the prediction, improving transparency and aiding clinical interpretation.
 
 <p align="center">
-<img src="grad cam.png" width="700">
+<img src="grad-cam.png" width="700">
 </p>
 
 The Grad-CAM visualizations focus on clinically meaningful retinal regions, supporting trust in the model's predictions. :contentReference[oaicite:8]{index=8}

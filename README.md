@@ -1,52 +1,58 @@
 # 🩺 AI-Powered Retinal Disease Diagnostic Assistant with Vision Transformer
 
-An AI-powered medical imaging system for **early detection of retinal diseases** from fundus images using a **Hybrid CNN-Transformer architecture**. The project combines the strong local feature extraction capabilities of **EfficientNetV2-S** with the global contextual learning of **Vision Transformers (ViT)** to accurately classify retinal diseases.
+<p align="center">
+  <img src="Arch_final.jpeg" alt="Hybrid CNN Transformer Architecture" width="1000"/>
+</p>
+
+<p align="center">
+<b>Early Detection of Retinal Diseases using Hybrid EfficientNetV2-S and Vision Transformer</b>
+</p>
+
+<p align="center">
+
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Completed-success)
+
+</p>
 
 ---
 
-## 📌 Overview
+# 📖 Overview
 
-Retinal diseases are among the leading causes of blindness worldwide. Early diagnosis is critical for preventing permanent vision loss.
+Retinal diseases such as **Diabetic Retinopathy, Glaucoma, Retinal Detachment, and Macular Disorders** are among the leading causes of blindness worldwide. Early diagnosis plays a vital role in preventing irreversible vision loss.
 
-This project proposes a **Hybrid CNN-Transformer model** that performs **multi-class retinal disease classification** using retinal fundus images. The model was trained on over **21,000 augmented retinal images** and demonstrates superior performance compared to traditional CNN architectures such as ResNet50 and DenseNet121. :contentReference[oaicite:0]{index=0}
+This project presents an **AI-powered Retinal Disease Diagnostic Assistant** that combines the strengths of **Convolutional Neural Networks (CNNs)** and **Vision Transformers (ViT)** for accurate multi-class retinal disease classification.
+
+The proposed hybrid architecture utilizes **EfficientNetV2-S** as the feature extractor and a lightweight **Transformer Encoder** to capture global contextual information from retinal fundus images.
 
 ---
 
-## 🚀 Features
+# ✨ Features
 
-- Hybrid EfficientNetV2-S + Vision Transformer architecture
+- Hybrid CNN + Vision Transformer architecture
 - Multi-class retinal disease classification
 - Detects **10 retinal diseases**
-- Automated preprocessing pipeline
-- Data augmentation and class balancing
+- Transfer Learning using EfficientNetV2-S
+- Data preprocessing using CLAHE
+- Class balancing using augmentation
+- Explainable AI with Grad-CAM
+- Comparison with ResNet50 and DenseNet121
 - Two-phase transfer learning strategy
-- Explainable AI using Grad-CAM
-- Performance comparison with ResNet50 and DenseNet121
 
 ---
 
-## 🧠 Diseases Detected
+# 🏗 Model Architecture
 
-The model classifies the following retinal conditions:
+The proposed model combines the local feature extraction capability of **EfficientNetV2-S** with the global attention mechanism of **Vision Transformers**.
 
-- Central Serous Chorioretinopathy (CSC)
-- Diabetic Retinopathy
-- Disc Edema
-- Glaucoma
-- Healthy Retina
-- Macular Scar
-- Myopia
-- Pterygium
-- Retinal Detachment
-- Retinitis Pigmentosa
+<p align="center">
+  <img src="Arch_final.jpeg" alt="Architecture" width="1000"/>
+</p>
 
-These ten disease categories are used throughout the training and evaluation process. :contentReference[oaicite:1]{index=1}
-
----
-
-## 🏗️ Model Architecture
-
-The proposed architecture consists of:
+### Architecture Workflow
 
 ```
 Fundus Image
@@ -60,128 +66,209 @@ EfficientNetV2-S Backbone
 (Local Feature Extraction)
       │
       ▼
+Feature Map
+      │
+      ▼
 Patch Embedding
       │
       ▼
 Transformer Encoder
-(Global Context Learning)
+(Self Attention)
       │
       ▼
-Classification Head
+CLS Token
+      │
+      ▼
+Dense Classification Layer
       │
       ▼
 10 Disease Predictions
 ```
 
-The hybrid model extracts local retinal features using EfficientNetV2-S and models long-range dependencies using a lightweight Transformer encoder. :contentReference[oaicite:2]{index=2}
+---
+
+# 📂 Repository Structure
+
+```
+AI-Powered-Retinal-Disease-Diagnostic-Assistant-with-Vision-Transformer/
+
+│── Arch_final.jpeg
+│── Phase1.jpeg.jpg
+│── eye-diseases-detection.ipynb
+│── mobilenet-vit.ipynb
+│── densenet-eye-detection2.ipynb
+│── efficientnet-b0.ipynb
+│── README.md
+```
 
 ---
 
-## 📊 Dataset
+# 🩺 Diseases Detected
 
-**Dataset**
+The model classifies the following retinal diseases:
+
+- Central Serous Chorioretinopathy (CSC)
+- Diabetic Retinopathy
+- Disc Edema
+- Glaucoma
+- Healthy Retina
+- Macular Scar
+- Myopia
+- Pterygium
+- Retinal Detachment
+- Retinitis Pigmentosa
+
+---
+
+# 📊 Dataset
+
+**Dataset Source**
 
 Eye Disease Image Dataset (Mendeley)
 
-**Total Images**
-
-- Original Images: **5,335**
-- Augmented Images: **16,242**
-- Total Images: **21,577**
-
-**Train / Validation / Test Split**
-
-- Training: 70%
-- Validation: 15%
-- Testing: 15%
-
-The dataset was balanced using targeted augmentation and oversampling techniques. :contentReference[oaicite:3]{index=3}
+| Description | Count |
+|-------------|------:|
+| Original Images | 5,335 |
+| Augmented Images | 16,242 |
+| Total Images | **21,577** |
+| Disease Classes | 10 |
 
 ---
 
-## 🔄 Data Preprocessing
+# 🖼 Image Preprocessing
 
-The preprocessing pipeline includes:
+Before training, every retinal image undergoes:
 
-- Image resizing (224×224)
-- Normalization
-- CLAHE (Contrast Limited Adaptive Histogram Equalization)
-- Denoising filters
-- Random rotations
-- Horizontal & vertical flips
-- Zoom augmentation
-- Brightness & contrast adjustment
+- Image resizing (224 × 224)
+- Pixel normalization
+- CLAHE enhancement
+- Denoising
+- Random Rotation
+- Horizontal & Vertical Flip
+- Random Zoom
+- Brightness & Contrast Adjustment
 - Oversampling of minority classes
 
 ---
 
-## 🛠️ Technologies Used
+# 🤖 Models Implemented
+
+## 1️⃣ EfficientNetV2-S + Vision Transformer (Proposed)
+
+- EfficientNetV2-S Backbone
+- Transformer Encoder
+- Patch Embedding
+- AdamW Optimizer
+- Cross Entropy Loss
+- Dropout
+- Early Stopping
+
+---
+
+## 2️⃣ ResNet50
+
+Transfer Learning based CNN model used as the first baseline.
+
+---
+
+## 3️⃣ DenseNet121
+
+Transfer Learning based DenseNet model used as the second baseline.
+
+---
+
+# 📈 Results
+
+| Model | Accuracy | Macro F1 |
+|---------|---------:|---------:|
+| ResNet50 | 86% | 0.89 |
+| DenseNet121 | 88–90% | ~0.89 |
+| **EfficientNetV2-S + Vision Transformer** | **93%** | **0.93** |
+
+### Performance Highlights
+
+- Highest Accuracy : **93%**
+- Better Generalization
+- Robust under Class Imbalance
+- Superior Feature Learning
+- Explainable Predictions using Grad-CAM
+
+---
+
+# 🔥 Explainable AI
+
+To improve transparency and interpretability, **Grad-CAM** was employed.
+
+Grad-CAM highlights retinal regions responsible for predictions, allowing clinicians to verify that the model focuses on medically relevant structures.
+
+---
+
+# 🛠 Technologies Used
+
+### Programming Language
 
 - Python
-- TensorFlow / PyTorch
+
+### Deep Learning
+
+- TensorFlow
+- PyTorch
 - EfficientNetV2-S
 - Vision Transformer (ViT)
-- OpenCV
+
+### Data Processing
+
 - NumPy
 - Pandas
+- OpenCV
 - Scikit-learn
+
+### Visualization
+
 - Matplotlib
 - Grad-CAM
 
 ---
 
-## 📁 Repository Structure
+# 🚀 Getting Started
 
-```
-.
-├── Arch_final.jpeg
-├── Phase1.jpeg.jpg
-├── densenet-eye-detection2.ipynb
-├── efficientnet-b0.ipynb
-├── eye-diseases-detection.ipynb
-├── mobilenet-vit.ipynb
-└── README.md
-```
-
----
-
-## 📈 Results
-
-| Model | Accuracy | Macro F1 |
-|---------|-----------|-----------|
-| ResNet50 | 86% | 0.89 |
-| DenseNet121 | 88–90% | ~0.89 |
-| **EfficientNetV2-S + Transformer** | **93%** | **0.93** |
-
-The Hybrid CNN-Transformer model achieved the best overall performance, outperforming conventional CNN architectures in both accuracy and macro F1-score. :contentReference[oaicite:4]{index=4}
-
----
-
-## 📷 Explainable AI
-
-To improve model transparency, **Grad-CAM** was used to generate attention heatmaps highlighting retinal regions responsible for disease prediction.
-
-This allows clinicians to better understand and validate model decisions. :contentReference[oaicite:5]{index=5}
-
----
-
-## ▶️ How to Run
-
-### Clone Repository
+## Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/AI-Powered-Retinal-Disease-Diagnostic-Assistant-with-Vision-Transformer.git
+git clone https://github.com/SriBhuvanaSankar/-AI-Powered-Retinal-Disease-Diagnostic-Assistant-with-Vision-Transformer.git
 ```
 
-### Install Dependencies
+Move into the project directory
+
+```bash
+cd -AI-Powered-Retinal-Disease-Diagnostic-Assistant-with-Vision-Transformer
+```
+
+---
+
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Open Notebook
+or
 
-Run any of the notebooks:
+```bash
+pip install tensorflow torch torchvision timm opencv-python scikit-learn pandas matplotlib numpy
+```
+
+---
+
+## Run Notebook
+
+Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open any notebook
 
 ```
 eye-diseases-detection.ipynb
@@ -193,40 +280,70 @@ or
 mobilenet-vit.ipynb
 ```
 
-using Jupyter Notebook or Google Colab.
+---
+
+# 📷 Sample Output
+
+The model predicts one of the 10 retinal diseases along with confidence scores.
+
+Future versions will also include:
+
+- Disease Probability
+- Grad-CAM Heatmaps
+- Clinical Interpretation
 
 ---
 
-## 📌 Future Improvements
+# 🎯 Future Work
 
-- Real-time web application
-- Clinical deployment
-- Mobile screening application
-- Self-supervised pretraining
-- External validation on diverse datasets
-- ONNX/TensorRT optimization for faster inference
+- Web Application using Flask/FastAPI
+- Mobile Application
+- ONNX Deployment
+- TensorRT Optimization
+- Real-time Hospital Integration
+- Self-Supervised Pretraining
+- Multi-center Clinical Validation
 
 ---
 
-## 👨‍💻 Authors
+# 👨‍💻 Author
 
 **Sri Bhuvana Sankar T**
 
-Computer Science & Engineering
+Computer Science and Engineering
 
 Amrita Vishwa Vidyapeetham
 
+📧 sri692004@gmail.com
+
+GitHub:
+https://github.com/SriBhuvanaSankar
+
 ---
 
-## 📄 Citation
+# 📚 Citation
 
 If you use this work in your research, please cite:
 
-> Sri Bhuvana Sankar T et al.
-> **Multi-Class Early Detection of Retinal Diseases from Fundus Images using Hybrid CNN Models**
+```
+Sri Bhuvana Sankar T,
+Multi-Class Early Detection of Retinal Diseases
+from Fundus Images using Hybrid CNN Models,
+Amrita Vishwa Vidyapeetham.
+```
 
 ---
 
-## ⭐ Support
+# ⭐ Show Your Support
 
-If you found this project useful, consider giving it a ⭐ on GitHub.
+If you found this project useful, please consider giving it a **⭐ Star** on GitHub.
+
+It helps others discover the project and motivates further improvements.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+Feel free to use, modify, and distribute it for educational and research purposes.

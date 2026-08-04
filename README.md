@@ -228,32 +228,6 @@ The Grad-CAM visualizations focus on clinically meaningful retinal regions, supp
 
 ---
 
-# 🚀 Future Improvements
-
-- Vision Transformer Large
-- Swin Transformer
-- Self-Supervised Pretraining
-- ONNX/TensorRT deployment
-- Web application using Streamlit
-- Mobile deployment
-- Clinical validation on external datasets
-
-These directions align with the future work discussed in the project report. :contentReference[oaicite:9]{index=9} :contentReference[oaicite:10]{index=10}
-
----
-
-# 📚 Citation
-
-If you use this work in your research, please cite:
-
-```
-Sri Bhuvana Sankar T,
-Multi-Class Early Detection of Retinal Diseases from Fundus Images
-using Hybrid CNN Models,
-2025.
-```
-
----
 
 # 👨‍💻 Author
 
